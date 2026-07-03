@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!--
+  Reusable header fragments (Amazon-style).
+  Included by every page via th:replace / th:insert.
+-->
+
+<!-- ============ Common <head> ============ -->
+<head th:fragment="head(title)">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${title}">ShopZon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+
+<body>
+
+<!-- ============ Top bar ============ -->
+<header th:fragment="topbar" class="topbar">
+    <div class="topbar-inner">
+
+        <!-- Logo -->
+        <a th:href="@{/}" class="logo">
+            <span class="logo-mark">Shop</span><span class="logo-mark accent">Zon</span>
+            <span class="logo-smile">.in</span>
+        </a>
+
+        <!-- Deliver to -->
+        <div class="deliver-to">
+            <span class="deliver-line1">Deliver to</span>
+            <span class="deliver-line2">📍 India</span>
+        </div>
+
+        <!-- Search -->
+        <form class="search" th:action="@{/search}" method="get">
+            <select class="search-cat" name="scope" aria-label="Search category">
+                <option>All</option>
+                <option>Cricket</option>
+                <option>Shirts</option>
+                <option>Electronics</option>
+                <option>Home</option>
+            </select>
+            <input class="search-input" type="text" name="q"
+                   th:value="${query}"
+                   placeholder="Search ShopZon.in"/>
+            <button class="search-btn" type="submit" aria-label="Search">🔍</button>
+        </form>
+
+        <!-- Account -->
+        <div class="nav-item">
+            <span class="nav-line1">Hello, sign in</span>
+            <span class="nav-line2">Account &amp; Lists</span>
+        </div>
+
+        <!-- Orders -->
+        <div class="nav-item">
+            <span class="nav-line1">Returns</span>
+            <span class="nav-line2">&amp; Orders</span>
+        </div>
+
+        <!-- Cart -->
+        <a th:href="@{/cart}" class="cart-link">
+            <span class="cart-icon">🛒</span>
+            <span class="cart-count" data-cart-count>0</span>
+            <span class="cart-label">Cart</span>
+        </a>
+    </div>
+</header>
+
+<!-- ============ Category nav strip ============ -->
+<nav th:fragment="navbar" class="navstrip">
+    <div class="navstrip-inner">
+        <a th:href="@{/}" class="nav-all">&#9776; All</a>
+        <a th:href="@{/}"
+           th:classappend="${activePage == 'home'} ? ' active' : ''">Home</a>
+        <a th:each="cat : ${categories}"
+           th:href="@{'/category/' + ${cat.key}}"
+           th:text="${cat.label}"
+           th:classappend="${activePage == cat.key} ? ' active' : ''">Category</a>
+        <a class="nav-right" href="#">Today's Deals</a>
+        <a class="nav-right" href="#">Customer Service</a>
+    </div>
+</nav>
+
+</body>
+</html>

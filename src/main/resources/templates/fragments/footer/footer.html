@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- ============ Footer ============ -->
+<footer th:fragment="footer" class="footer">
+
+    <a class="back-to-top" href="#">Back to top</a>
+
+    <div class="footer-cols">
+        <div class="footer-col">
+            <h4>Get to Know Us</h4>
+            <a href="#">About ShopZon</a>
+            <a href="#">Careers</a>
+            <a href="#">Press Releases</a>
+        </div>
+        <div class="footer-col">
+            <h4>Connect with Us</h4>
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">Instagram</a>
+        </div>
+        <div class="footer-col">
+            <h4>Make Money with Us</h4>
+            <a href="#">Sell on ShopZon</a>
+            <a href="#">Become an Affiliate</a>
+            <a href="#">Advertise Your Products</a>
+        </div>
+        <div class="footer-col">
+            <h4>Let Us Help You</h4>
+            <a href="#">Your Account</a>
+            <a href="#">Returns Centre</a>
+            <a href="#">Help</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <a th:href="@{/}" class="logo">
+            <span class="logo-mark">Shop</span><span class="logo-mark accent">Zon</span>
+        </a>
+        <p>&copy; 2026 ShopZon.in — Demo store. Not a real shop. Built with Spring Boot &amp; Thymeleaf.</p>
+    </div>
+</footer>
+
+</body>
+</html>

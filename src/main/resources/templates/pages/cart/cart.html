@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/header/header :: head('Your Cart — ShopZon.in')}"></head>
+<body>
+
+<div th:replace="~{fragments/header/header :: topbar}"></div>
+<div th:replace="~{fragments/header/header :: navbar}"></div>
+
+<main class="page cart-page">
+
+    <div class="cart-layout">
+
+        <section class="cart-items-col">
+            <h1>Shopping Cart</h1>
+            <hr/>
+
+            <!-- Populated by main.js -->
+            <div id="cart-items"></div>
+
+            <div id="cart-empty" class="cart-empty" style="display:none;">
+                <p>Your ShopZon Cart is empty.</p>
+                <a th:href="@{/}" class="btn-buy">Continue shopping</a>
+            </div>
+
+            <div id="cart-subtotal-line" class="cart-subtotal-line" style="display:none;">
+                Subtotal (<span data-cart-count>0</span> items):
+                <strong>₹<span id="cart-subtotal">0</span></strong>
+            </div>
+        </section>
+
+        <aside class="cart-summary" id="cart-summary" style="display:none;">
+            <p class="cart-summary-total">
+                Subtotal (<span data-cart-count>0</span> items):
+                <strong>₹<span id="cart-summary-subtotal">0</span></strong>
+            </p>
+            <button class="btn-buy" type="button"
+                    onclick="alert('This is a frontend demo — checkout is not implemented.')">
+                Proceed to Buy
+            </button>
+        </aside>
+    </div>
+
+</main>
+
+<div th:replace="~{fragments/footer/footer :: footer}"></div>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

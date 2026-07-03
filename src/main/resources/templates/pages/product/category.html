@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/header/header :: head(${category.label} + ' — ShopZon.in')}"></head>
+<body>
+
+<div th:replace="~{fragments/header/header :: topbar}"></div>
+<div th:replace="~{fragments/header/header :: navbar}"></div>
+
+<main class="page category">
+
+    <!-- Category banner -->
+    <section class="cat-banner">
+        <div class="cat-banner-icon" th:text="${category.icon}">🏏</div>
+        <div>
+            <h1 th:text="${category.label}">Category</h1>
+            <p th:text="${category.tagline}">Tagline</p>
+        </div>
+        <span class="cat-count"
+              th:text="${#lists.size(products)} + ' products'">12 products</span>
+    </section>
+
+    <div class="category-layout">
+
+        <!-- Filter sidebar (visual only for this demo) -->
+        <aside class="filters">
+            <h3>Filters</h3>
+            <div class="filter-group">
+                <h4>Customer Ratings</h4>
+                <label><input type="checkbox"/> 4★ &amp; above</label>
+                <label><input type="checkbox"/> 3★ &amp; above</label>
+            </div>
+            <div class="filter-group">
+                <h4>Price</h4>
+                <label><input type="checkbox"/> Under ₹500</label>
+                <label><input type="checkbox"/> ₹500 – ₹2,000</label>
+                <label><input type="checkbox"/> Over ₹2,000</label>
+            </div>
+            <div class="filter-group">
+                <h4>Discount</h4>
+                <label><input type="checkbox"/> 10% off or more</label>
+                <label><input type="checkbox"/> 25% off or more</label>
+            </div>
+        </aside>
+
+        <!-- Product grid -->
+        <section class="product-grid grid-in-category">
+            <th:block th:each="product : ${products}">
+                <div th:replace="~{fragments/product-card :: card(${product})}"></div>
+            </th:block>
+        </section>
+    </div>
+
+</main>
+
+<div th:replace="~{fragments/footer/footer :: footer}"></div>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

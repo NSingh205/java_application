@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/header/header :: head(${product.name} + ' — ShopZon.in')}"></head>
+<body>
+
+<div th:replace="~{fragments/header/header :: topbar}"></div>
+<div th:replace="~{fragments/header/header :: navbar}"></div>
+
+<main class="page detail">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+        <a th:href="@{/}">Home</a> ›
+        <a th:href="@{'/category/' + ${category.key}}" th:text="${category.label}">Category</a> ›
+        <span th:text="${product.name}">Product</span>
+    </nav>
+
+    <div class="detail-layout">
+
+        <!-- Image -->
+        <div class="detail-img-col">
+            <img class="detail-img"
+                 th:src="@{'/images/products/' + ${product.image}}"
+                 th:alt="${product.name}"/>
+        </div>
+
+        <!-- Info -->
+        <div class="detail-info-col">
+            <h1 th:text="${product.name}">Product name</h1>
+            <a class="detail-brand"
+               th:href="@{'/category/' + ${product.category}}"
+               th:text="'Visit the ' + ${product.brand} + ' Store'">Brand</a>
+
+            <div class="detail-rating">
+                <span class="stars"
+                      th:text="${#numbers.formatDecimal(product.rating, 1, 1)} + ' ★'">4.5 ★</span>
+                <span class="rating-count"
+                      th:text="${#numbers.formatInteger(product.ratingCount, 0, 'COMMA')} + ' ratings'">1,234 ratings</span>
+            </div>
+
+            <hr/>
+
+            <div class="detail-price">
+                <span class="detail-off"
+                      th:if="${product.discountPercent > 0}"
+                      th:text="'-' + ${product.discountPercent} + '%'">-30%</span>
+                <span class="detail-symbol">₹</span>
+                <span class="detail-value"
+                      th:text="${#numbers.formatInteger(product.price, 0, 'COMMA')}">1,999</span>
+            </div>
+            <div class="detail-mrp" th:if="${product.discountPercent > 0}">
+                M.R.P.:
+                <span class="strike"
+                      th:text="'₹' + ${#numbers.formatInteger(product.mrp, 0, 'COMMA')}">₹2,999</span>
+            </div>
+            <p class="detail-tax">Inclusive of all taxes</p>
+
+            <p class="detail-desc" th:text="${product.description}">Description</p>
+
+            <h3>About this item</h3>
+            <ul class="detail-features">
+                <li th:each="f : ${product.features}" th:text="${f}">Feature</li>
+            </ul>
+        </div>
+
+        <!-- Buy box -->
+        <aside class="buybox">
+            <div class="buybox-price">
+                <span class="detail-symbol">₹</span>
+                <span class="detail-value"
+                      th:text="${#numbers.formatInteger(product.price, 0, 'COMMA')}">1,999</span>
+            </div>
+            <p class="buybox-free">FREE delivery <strong>Tomorrow</strong></p>
+            <p class="buybox-stock">In stock</p>
+
+            <button class="btn-add btn-cart-full"
+                    type="button"
+                    th:attr="data-id=${product.id},
+                             data-name=${product.name},
+                             data-price=${product.price},
+                             data-image=${product.image}">
+                Add to Cart
+            </button>
+            <button class="btn-buy" type="button" onclick="window.location.href='/cart'">
+                Buy Now
+            </button>
+
+            <p class="buybox-secure">🔒 Secure transaction</p>
+        </aside>
+    </div>
+
+    <!-- Related products -->
+    <section class="row-section" th:if="${!#lists.isEmpty(related)}">
+        <div class="row-head">
+            <h2>Customers also viewed</h2>
+        </div>
+        <div class="product-grid">
+            <th:block th:each="rp : ${related}">
+                <div th:replace="~{fragments/product-card :: card(${rp})}"></div>
+            </th:block>
+        </div>
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer/footer :: footer}"></div>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

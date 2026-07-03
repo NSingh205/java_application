@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/header/header :: head('ShopZon.in — Online Shopping')}"></head>
+<body>
+
+<div th:replace="~{fragments/header/header :: topbar}"></div>
+<div th:replace="~{fragments/header/header :: navbar}"></div>
+
+<main class="page home">
+
+    <!-- Hero banner -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Great deals, delivered.</h1>
+            <p>Shop cricket gear, fashion, electronics &amp; home essentials.</p>
+        </div>
+    </section>
+
+    <!-- Category cards floating over the hero -->
+    <section class="cat-cards">
+        <a th:each="cat : ${categories}"
+           th:href="@{'/category/' + ${cat.key}}"
+           class="cat-card">
+            <div class="cat-card-icon" th:text="${cat.icon}">🏏</div>
+            <h3 th:text="${cat.label}">Category</h3>
+            <p th:text="${cat.tagline}">Tagline</p>
+            <span class="cat-card-link">Shop now →</span>
+        </a>
+    </section>
+
+    <!-- Featured products -->
+    <section class="row-section">
+        <div class="row-head">
+            <h2>Trending right now</h2>
+            <a th:href="@{/category/cricket}" class="see-all">See all deals</a>
+        </div>
+        <div class="product-grid">
+            <th:block th:each="product : ${featured}">
+                <div th:replace="~{fragments/product-card :: card(${product})}"></div>
+            </th:block>
+        </div>
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer/footer :: footer}"></div>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

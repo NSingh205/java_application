@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--
+  Reusable product card.
+  Usage: <div th:replace="~{fragments/product-card :: card(${product})}"></div>
+-->
+<div th:fragment="card(product)" class="product-card">
+
+    <a th:href="@{'/product/' + ${product.id}}" class="card-img-link">
+        <img class="card-img"
+             th:src="@{'/images/products/' + ${product.image}}"
+             th:alt="${product.name}"/>
+    </a>
+
+    <div class="card-body">
+        <a th:href="@{'/product/' + ${product.id}}" class="card-title"
+           th:text="${product.name}">Product name</a>
+
+        <div class="card-brand" th:text="${product.brand}">Brand</div>
+
+        <div class="card-rating">
+            <span class="stars"
+                  th:text="${#numbers.formatDecimal(product.rating, 1, 1)} + ' ★'">4.5 ★</span>
+            <span class="rating-count"
+                  th:text="'(' + ${#numbers.formatInteger(product.ratingCount, 0, 'COMMA')} + ')'">(1,234)</span>
+        </div>
+
+        <div class="card-price">
+            <span class="price-symbol">₹</span>
+            <span class="price-value"
+                  th:text="${#numbers.formatInteger(product.price, 0, 'COMMA')}">1,999</span>
+            <span class="price-mrp"
+                  th:if="${product.discountPercent > 0}"
+                  th:text="'₹' + ${#numbers.formatInteger(product.mrp, 0, 'COMMA')}">₹2,999</span>
+            <span class="price-off"
+                  th:if="${product.discountPercent > 0}"
+                  th:text="'(' + ${product.discountPercent} + '% off)'">(30% off)</span>
+        </div>
+
+        <button class="btn-add"
+                type="button"
+                th:attr="data-id=${product.id},
+                         data-name=${product.name},
+                         data-price=${product.price},
+                         data-image=${product.image}">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+</body>
+</html>
